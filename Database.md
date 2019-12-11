@@ -144,3 +144,28 @@ public ResDbContext()
 
 `Database.EnsureCreated` is a new method of EFC which ensures that the database for the context exists. If it exists, no action is taken. If it does not exist then the database and all its schema are created.
 
+```CSharp
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    // configures one-to-many relationship
+    modelBuilder.Entity<Researcher>()
+        .HasMany(g => g.Articles)
+        .WithOne(s => s.Researcher)
+        .HasForeignKey(e => e.ResearcherId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+}
+```
+`OnModelCreating` defines model configuration with Fluent API. As shown on the example above, for the `Research` entity one-to-many relationship with `Article` is defined by `HasMany()` method. For the complete relationship `WithOne()` method should be used with `HasMany()` according to Has/With pattern. `HasForeignKey()` sets foreign key for `ResearchId` in `Article` entity. To define the delete behavior `OnDelete()` method is used.
+
+```CSharp
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+    var connectionStringBuilder = new SqliteConnectionStringBuilder { DataSource = "Researchers.db" };
+    var connectionString = connectionStringBuilder.ToString();
+    var connection = new SqliteConnection(connectionString);
+    optionsBuilder.UseSqlite(connection);
+}
+```
+
+The `OnConfiguring()` method allows us to select and configure the data source to be used with a context using `DbContextOptionsBuilder`. In the code above I initialize `SqliteConnectionStringBuilder` with `Researchers.db` (db file will be stored in the same folder as executable) as `DataSource`.
