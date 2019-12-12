@@ -4,7 +4,7 @@
     * [EFCore setup](https://github.com/xtenzQ/WPF-MVVM-EFC-Example/wiki/Database)
     * [Layer architecture]()
     * [Using of EFCore]()
-* [Business layer]()
+* [Business layer](https://github.com/xtenzQ/WPF-MVVM-EFC-Example/wiki/Business-layer)
 * [Service layer]()
 * [UI layer]()
     * []()
